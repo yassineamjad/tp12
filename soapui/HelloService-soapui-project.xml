@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="MLIAEdu CXF HelloService" resourceRoot="" soapui-version="5.7.2">
+  <con:settings/>
+  <con:interface xsi:type="con:WsdlInterface" name="HelloServiceServiceSoapBinding" type="wsdl"
+      bindingName="{http://api.cxf.acme.com/}HelloServiceServiceSoapBinding" soapVersion="1_1"
+      definition="http://127.0.0.1:18219/services/hello?wsdl">
+    <con:settings/>
+    <con:endpoints><con:endpoint>http://127.0.0.1:18219/services/hello</con:endpoint></con:endpoints>
+    <con:operation name="SayHello" type="Request-Response" action="" isOneWay="false">
+      <con:settings/>
+      <con:call name="Bonjour Ada">
+        <con:settings/>
+        <con:endpoint>http://127.0.0.1:18219/services/hello</con:endpoint>
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:lab="http://api.cxf.acme.com/">
+  <soapenv:Header/>
+  <soapenv:Body><lab:SayHello><name>Ada</name></lab:SayHello></soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+    <con:operation name="FindPerson" type="Request-Response" action="" isOneWay="false">
+      <con:settings/>
+      <con:call name="Personne P-777">
+        <con:settings/>
+        <con:endpoint>http://127.0.0.1:18219/services/hello</con:endpoint>
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:lab="http://api.cxf.acme.com/">
+  <soapenv:Header/>
+  <soapenv:Body><lab:FindPerson><id>P-777</id></lab:FindPerson></soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+  </con:interface>
+</con:soapui-project>
